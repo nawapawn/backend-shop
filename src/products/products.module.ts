@@ -11,8 +11,11 @@ import { PRODUCT_IMAGE, PRODUCT_STORAGE_FOLDER } from './products.constants';
 
 import { multerConfigFactory } from '../common/utils/multer.config';
 
+import { AuthModule } from 'src/auth/auth.module';
 @Module({
   imports: [
+
+    AuthModule,
     // MongoDB schema
     MongooseModule.forFeature([{ name: Product.name, schema: ProductSchema }]),
 

@@ -12,10 +12,14 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 
 import { join } from 'path';
 
+import { AuthModule } from './auth/auth.module';
+
+import { UsersModule } from './users/users.module';
 @Module({
   imports: [
-    // โหลดไฟล์ .env
 
+
+    // โหลดไฟล์ .env
     ConfigModule.forRoot({ isGlobal: true }),
 
     // เชื่อมต่อ MongoDB โดยดึงค่าจาก ConfigService
@@ -55,6 +59,8 @@ import { join } from 'path';
     }),
 
     ProductsModule,
+    AuthModule,
+    UsersModule,
   ],
 })
 export class AppModule {}
